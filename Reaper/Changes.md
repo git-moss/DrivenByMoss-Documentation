@@ -1,10 +1,15 @@
 # Changes - Cockos Reaper
 
-**26.7.2** (work-in-progress)
+**26.7.2**
 
 * Requires Reaper 7.55+
+* Ableton Push
+  * Fixed: Push 1: Parameter values containing non-ASCII characters (e.g. the plus/minus sign) broke the display and showed values from the previous mode.
 * MCU
   * Fixed: Track left/right did not work on 1 fader controllers.
+* OXI One Mk1/Mk2
+  * Fixed: The REC button LED did not reflect the configured record function.
+  * Fixed: Drum XoX view: The drum pad row always played the notes of the first drum page.
 
 **26.7.1**
 
