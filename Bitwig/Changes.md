@@ -1,10 +1,16 @@
 # Changes - Bitwig Studio
 
+**26.7.2** (work-in-progress)
+
+* Requires Bitwig 5.3+
+* MCU
+  * Fixed: Track left/right did not work on 1 fader controllers.
+
 **26.7.1**
 
 * Requires Bitwig 5.3+
 * MCU
-  * Controller extension with 4 or 5 extenders did crash.
+  * Fixed: Controller extension with 4 or 5 extenders did crash.
 
 **26.7.0**
 

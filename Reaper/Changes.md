@@ -1,5 +1,11 @@
 # Changes - Cockos Reaper
 
+**26.7.2** (work-in-progress)
+
+* Requires Reaper 7.55+
+* MCU
+  * Fixed: Track left/right did not work on 1 fader controllers.
+
 **26.7.1**
 
 * Requires Reaper 7.55+
