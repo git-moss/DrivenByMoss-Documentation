@@ -1,5 +1,14 @@
 # Changes - Cockos Reaper
 
+**26.7.3** (work-in-progress)
+
+* Requires Reaper 7.55+
+* Fire
+  * Fixed: Note edit mode: Changing Transpose (ALT: Repeat) with the Select knob did not show the value on the display.
+  * Fixed: Note edit mode is now automatically left when switching to a different view.
+* OXI One Mk1/Mk2
+  * Fixed: Mk1: Drum XoX view did not update the pads (regression since Mk2 support).
+
 **26.7.2**
 
 * Requires Reaper 7.55+
