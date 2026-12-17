@@ -3,6 +3,11 @@
 **26.7.3** (work-in-progress)
 
 * Requires Bitwig 5.3+
+* New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on all platforms.
+* Ableton Push
+  * New: Device chains: pressing an empty slot chain opens the browser to add a device.
+* Electra One
+  * Fixed: Knob touch combination for Shift did not work anymore (e.g. for fine tempo changes) (regression since 26.7.0).
 * Fire
   * Fixed: Note edit mode: Changing Transpose (ALT: Repeat) with the Select knob did not show the value on the display.
   * Fixed: Note edit mode is now automatically left when switching to a different view.

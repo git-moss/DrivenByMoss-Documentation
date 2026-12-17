@@ -3,6 +3,9 @@
 **26.7.3** (work-in-progress)
 
 * Requires Reaper 7.55+
+* New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on Windows, MacOS and Linux.
+* Electra One
+  * Fixed: Knob touch combination for Shift did not work anymore (e.g. for fine tempo changes) (regression since 26.7.0).
 * Fire
   * Fixed: Note edit mode: Changing Transpose (ALT: Repeat) with the Select knob did not show the value on the display.
   * Fixed: Note edit mode is now automatically left when switching to a different view.
