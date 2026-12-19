@@ -6,6 +6,7 @@
 * New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on all platforms.
 * Ableton Push
   * New: Device chains: pressing an empty slot chain opens the browser to add a device.
+  * Fixed: Push 3: Resetting Pedal & CV 2 with Delete in the audio settings did reset Pedal & CV 1 instead.
 * Electra One
   * Fixed: Knob touch combination for Shift did not work anymore (e.g. for fine tempo changes) (regression since 26.7.0).
 * Fire

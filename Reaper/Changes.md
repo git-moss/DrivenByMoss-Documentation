@@ -4,6 +4,9 @@
 
 * Requires Reaper 7.55+
 * New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on Windows, MacOS and Linux.
+* Fixed: MacOS/Linux: Reaper could crash if a plugin replaced the signal handlers of the Java Virtual Machine.
+* Ableton Push
+  * Fixed: Push 3: Resetting Pedal & CV 2 with Delete in the audio settings did reset Pedal & CV 1 instead.
 * Electra One
   * Fixed: Knob touch combination for Shift did not work anymore (e.g. for fine tempo changes) (regression since 26.7.0).
 * Fire
