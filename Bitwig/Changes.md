@@ -4,16 +4,60 @@
 
 * Requires Bitwig 5.3+
 * New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on all platforms.
+* MIDI
+  * Fixed: Pitch bend values and faders which send pitch bend were not accurate.
+* Transport
+  * Fixed: Bar positions and the length of new clips were wrong for time signatures like 5/8 or 7/8.
+* Tracks
+  * Fixed: Monitoring could not be switched off via OSC and Generic Flexi.
+  * Fixed: Adding a track did not always select the new track.
+* Devices
+  * Fixed: Selecting the previous device across a bank page selected the first device of that page instead of the last one.
+* Sequencer
+  * Fixed: The note transpose parameter could move a note to the wrong octave if a scale is active.
+  * Fixed: The first page was shown as playing when playback was stopped.
+  * Fixed: Copying or rotating sequencer steps lost the mute, velocity spread, chance, occurrence, recurrence and repeat settings.
+  * Fixed: Loop pages had the wrong length with triplet resolutions.
+* Play and Drum Views
+  * Fixed: Scales: The displayed note range was wrong for the centered layouts.
+  * Fixed: Drum views: Releasing a pad while another one was pressed changed the selected pad.
+  * Fixed: Drum 64 view: The displayed note range was wrong after changing the octave.
 * Ableton Push
   * New: Device chains: pressing an empty slot chain opens the browser to add a device.
   * Fixed: Push 3: Resetting Pedal & CV 2 with Delete in the audio settings did reset Pedal & CV 1 instead.
+  * Fixed: Shift+Sends did not wrap to the last page if the number of sends was a multiple of 4.
+* Arturia Beatstep
+  * New: Shift + knob 6/7 changes the tempo/play position in fine steps.
 * Electra One
   * Fixed: Knob touch combination for Shift did not work anymore (e.g. for fine tempo changes) (regression since 26.7.0).
+* Electra One Mini
+  * Fixed: Knob touch combinations: Functions and actions were not executed or the wrong function was executed.
+  * Fixed: Device mode: Pushing a knob did only work if there was a track at the same position.
+  * Fixed: Device mode: The button to select device, project or track parameters did not show its color.
+  * Fixed: Mixer mode: The sends were labelled S3-S8 instead of S1-S6.
+  * Fixed: Touching a knob was not sent to the DAW (e.g. for touch automation).
 * Fire
   * Fixed: Note edit mode: Changing Transpose (ALT: Repeat) with the Select knob did not show the value on the display.
   * Fixed: Note edit mode is now automatically left when switching to a different view.
+* Generic Flexi
+  * Fixed: FX tracks: Scrolling the bank by 1 did not work and the state of the bank and track selection was not sent.
+  * Fixed: Setting the tempo with an absolute knob/fader did not work.
+  * Fixed: The selected parameter page was not sent back to the controller.
+  * Fixed: The "Set" commands for Active, Mute, Solo, Arm, Monitor, Auto Monitor and Pin could not be switched off in Absolute mode.
+* MCU
+  * Fixed: VU meters, motor faders, segment display and knob LEDs were not updated correctly with 4 or 5 extenders.
+  * Fixed: Asparion: Display colors were not always updated.
+* OSC
+  * Fixed: /scene/{1-8}/launchAlt did execute the normal launch.
+  * Fixed: Setting the name or color of a clip could report an unknown command.
+  * Fixed: /device/drumpad/ commands changed the layers instead of the drum pads.
+  * Fixed: Channel aftertouch always sent a pressure of 0.
+  * Fixed: Messages with wrong or missing parameters could cause an exception.
+  * Fixed: /time/signature did not accept spaces around the slash.
 * OXI One Mk1/Mk2
   * Fixed: Mk1: Drum XoX view did not update the pads (regression since Mk2 support).
+  * Fixed: Euclidean pattern with a length of 1 did crash.
+  * Fixed: Resetting the octave in the note sequencer had no effect.
 
 **26.7.2**
 

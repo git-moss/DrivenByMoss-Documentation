@@ -4,16 +4,104 @@
 
 * Requires Reaper 7.55+
 * New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on Windows, MacOS and Linux.
-* Fixed: MacOS/Linux: Reaper could crash if a plugin replaced the signal handlers of the Java Virtual Machine.
+* Backend
+  * Fixed: MacOS/Linux: Reaper could crash if a plugin replaced the signal handlers of the Java Virtual Machine.
+  * Fixed: Reaper could freeze when an error was logged while a command was executed.
+  * Fixed: Reaper could crash if the control surface was removed or the preferences were closed with OK while MIDI was received.
+  * Fixed: Memory leak which did grow as long as Reaper was running.
+  * Fixed: Project settings were only restored for the last controller if the project was loaded during startup.
+  * Fixed: Parameter mapping: A comma in the name of a parameter did prevent the startup.
+* MIDI
+  * Fixed: Button presses and knob movements could be processed twice if a sysex or active sensing message was received at the same time.
+  * Fixed: The order of sysex and other MIDI messages sent to a controller was not kept.
+  * Fixed: Detecting controllers or rescanning the MIDI devices did cut the MIDI input of running controllers.
+  * Fixed: Pitch bend values and faders which send pitch bend were not accurate.
+* User Interface
+  * Fixed: Selecting the previous panel layout did not work if the first one was active.
+  * Fixed: Simulator windows did not work anymore after restarting the controllers.
+* Transport
+  * Fixed: Punch in and punch out always showed the same state.
+  * Fixed: Bar positions and the length of new clips were wrong for time signatures like 5/8 or 7/8.
+* Tracks
+  * Fixed: Pinned track: Device commands were executed on the selected track instead of the pinned one. The wrong track was used if there were hidden tracks.
+  * Fixed: Pinned track: The track parameters were shown on the selected track if the pinned track was not on the current page.
+  * Fixed: The names and mute states of sends were wrong and changing the volume affected the wrong send if the track had hardware outputs.
+  * Fixed: The solo parameter did mute the track.
+  * Fixed: VU meter values above 0 dB were too high.
+  * Fixed: The crossfader (first FX parameter of the master track) did not work.
+  * Fixed: Solo and mute stayed active if a soloed or muted track was deleted.
+  * Fixed: The wrong track page could be shown if the number of tracks is a multiple of the page size.
+  * Fixed: Adding a track did not always select the new track.
+* Devices
+  * Fixed: Device bypass, remove, duplicate and move changed the wrong device from the 9th device on.
+  * Fixed: The displayed value of a device parameter was not updated when a different device was selected which had the same parameter value.
+  * Fixed: Resetting the type of an EQ band did not work.
+  * Fixed: Opening the window of the EQ or first instrument, bypassing them and changing the parameters of the first instrument did not work or affected the cursor device instead.
+* Browser
+  * Fixed: All devices and collections were added again to the browser when the Reaper preferences were closed with OK.
+  * Fixed: The names of presets were wrong from the 2nd page on and the presets of the previous device were shown if a device has no presets.
+  * Fixed: Some categories (e.g. Pitch) were missing and some collections did not filter correctly.
+* Launcher
+  * Fixed: Clips and scenes were not shown after restarting the controllers until the project was changed.
+  * Fixed: Clips were started, selected, recorded and deleted on the wrong track if the track was not on the first page.
+  * Fixed: Pressing an empty clip slot started the first clip of the track.
+  * Fixed: Creating a new clip could select a different clip of the track.
+  * Fixed: The names of clips were not shown.
+  * Fixed: Tracks with only a few clips did jump back to the first clip page when a clip was changed.
+  * Fixed: Empty clip slots were missing on tracks outside of the current folder if hierarchical track navigation is active.
+* Sequencer
+  * Fixed: Transposing a clip could move notes out of the valid range (0-127). These notes are now not changed.
+  * Fixed: The positions of notes in clips were wrong in projects with tempo changes.
+  * Fixed: The note transpose parameter could move a note to the wrong octave if a scale is active.
+  * Fixed: The first page was shown as playing when playback was stopped.
+  * Fixed: Selecting a range of clip pages which does not start at the first page did move the clip to a wrong position. The clip is now trimmed to the selected pages.
+  * Fixed: Notes were added at the wrong position and steps were not updated if the start of the clip was trimmed.
+  * Fixed: Triplet steps could be shown one step too early.
+  * Fixed: Loop pages had the wrong length with triplet resolutions.
+* Play and Drum Views
+  * Fixed: Scales: The displayed note range was wrong for the centered layouts.
+  * Fixed: Drum views: Releasing a pad while another one was pressed changed the selected pad.
+  * Fixed: Drum 64 view: The displayed note range was wrong after changing the octave.
 * Ableton Push
   * Fixed: Push 3: Resetting Pedal & CV 2 with Delete in the audio settings did reset Pedal & CV 1 instead.
+  * Fixed: Push 3: Moving the play position to the loop end with the encoder used the wrong position.
+  * Fixed: Shift+Sends did not wrap to the last page if the number of sends was a multiple of 4.
+* Arturia Beatstep
+  * New: Shift + knob 6/7 changes the tempo/play position in fine steps.
 * Electra One
   * Fixed: Knob touch combination for Shift did not work anymore (e.g. for fine tempo changes) (regression since 26.7.0).
+  * Fixed: Notes and other MIDI messages on MIDI channels 1-15 were not sent to Reaper.
+* Electra One Mini
+  * Fixed: Knob touch combinations: Functions and actions were not executed or the wrong function was executed.
+  * Fixed: Device mode: Pushing a knob did only work if there was a track at the same position.
+  * Fixed: Device mode: The button to select device, project or track parameters did not show its color.
+  * Fixed: Mixer mode: The sends were labelled S3-S8 instead of S1-S6.
+  * Fixed: Touching a knob was not sent to the DAW (e.g. for touch automation).
+  * Fixed: Notes and other MIDI messages on MIDI channels 1-15 were not sent to Reaper.
+* Faderfox EC4
+  * Fixed: Notes and other MIDI messages on MIDI channels 1-15 were not sent to Reaper.
 * Fire
   * Fixed: Note edit mode: Changing Transpose (ALT: Repeat) with the Select knob did not show the value on the display.
   * Fixed: Note edit mode is now automatically left when switching to a different view.
+* Generic Flexi
+  * Fixed: FX tracks: Scrolling the bank by 1 did not work and the state of the bank and track selection was not sent.
+  * Fixed: Setting the tempo with an absolute knob/fader did not work.
+  * Fixed: The selected parameter page was not sent back to the controller.
+  * Fixed: The "Set" commands for Active, Mute, Solo, Arm, Monitor, Auto Monitor and Pin could not be switched off in Absolute mode.
+* MCU
+  * Fixed: VU meters, motor faders, segment display and knob LEDs were not updated correctly with 4 or 5 extenders.
+  * Fixed: Asparion: Display colors were not always updated.
+* OSC
+  * Fixed: /scene/{1-8}/launchAlt did execute the normal launch.
+  * Fixed: Setting the name or color of a clip could report an unknown command.
+  * Fixed: /device/drumpad/ commands changed the layers instead of the drum pads.
+  * Fixed: Channel aftertouch always sent a pressure of 0.
+  * Fixed: Messages with wrong or missing parameters could cause an exception.
+  * Fixed: /time/signature did not accept spaces around the slash.
 * OXI One Mk1/Mk2
   * Fixed: Mk1: Drum XoX view did not update the pads (regression since Mk2 support).
+  * Fixed: Euclidean pattern with a length of 1 did crash.
+  * Fixed: Resetting the octave in the note sequencer had no effect.
 
 **26.7.2**
 

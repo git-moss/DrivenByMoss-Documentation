@@ -23,7 +23,7 @@ Warning: Don't use it in combination with the Shift button or you will (still) t
 ## Shift-Mode (when the Shift button is pressed) - Mode change and Transport
 
 This mode allows to switch between several modes and control the transport. All modes are described below.
-The knobs have no function in this mode.
+Knob 6 changes the tempo and knob 7 moves the play cursor in fine steps. The other knobs have no function in this mode.
 
 * **Pad 1**: Activates the Track Mode to control the parameters of a track.
 * **Pad 2**: Activates the Device Mode to control the parameters of a device.
