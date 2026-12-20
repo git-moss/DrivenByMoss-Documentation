@@ -55,6 +55,7 @@
   * Fixed: Messages with wrong or missing parameters could cause an exception.
   * Fixed: /time/signature did not accept spaces around the slash.
 * OXI One Mk1/Mk2
+  * New: Sequencer Configuration mode: Knob 4 transposes the clip in semitones. In the Drum XoX view the selected drum pad moves along.
   * Fixed: Mk1: Drum XoX view did not update the pads (regression since Mk2 support).
   * Fixed: Euclidean pattern with a length of 1 did crash.
   * Fixed: Resetting the octave in the note sequencer had no effect.

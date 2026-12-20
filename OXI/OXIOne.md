@@ -200,6 +200,7 @@ Use the edit knobs as follow:
 * **Knob 1**: Changes the play range (offset)
 * **Knob 2**: Selects the clip page to edit
 * **Knob 3**: Selects the grid resolution
+* **Knob 4**: Transposes all notes of the clip by 1 semitone. In the Drum XoX view the selected drum pad moves along with the notes. Note that this affects the notes of all drum pads!
 
 ### Mixer Mode
 

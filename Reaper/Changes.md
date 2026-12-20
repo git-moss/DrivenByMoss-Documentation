@@ -11,6 +11,10 @@
   * Fixed: Memory leak which did grow as long as Reaper was running.
   * Fixed: Project settings were only restored for the last controller if the project was loaded during startup.
   * Fixed: Parameter mapping: A comma in the name of a parameter did prevent the startup.
+  * Fixed: Reaper crashed on startup if the files in the folder drivenbymoss-libs did not match the version of the extension.
+  * Fixed: Reaper could crash if its version was older than the required one. A message is now shown instead.
+  * Fixed: An error while collecting the data from Reaper could crash Reaper.
+  * Improved: Less CPU usage for devices with many parameters.
 * MIDI
   * Fixed: Button presses and knob movements could be processed twice if a sysex or active sensing message was received at the same time.
   * Fixed: The order of sysex and other MIDI messages sent to a controller was not kept.
@@ -22,9 +26,15 @@
 * Transport
   * Fixed: Punch in and punch out always showed the same state.
   * Fixed: Bar positions and the length of new clips were wrong for time signatures like 5/8 or 7/8.
+  * Fixed: The number of pre-roll measures was not stored on Linux or if the path to the Reaper settings contained special characters (e.g. umlauts).
 * Tracks
   * Fixed: Pinned track: Device commands were executed on the selected track instead of the pinned one. The wrong track was used if there were hidden tracks.
   * Fixed: Pinned track: The track parameters were shown on the selected track if the pinned track was not on the current page.
+  * Fixed: Pinned track: Moving the track moved the selected track instead and the pin did not follow the track.
+  * Fixed: Pinned track: Un-pinning did not work if the selected track was not on the current page.
+  * Fixed: Pinned track: The track was not pinned anymore if the preferences were closed with OK. It stayed pinned in the background after restarting the controllers.
+  * Fixed: The names of tracks and sends were cut off after 19 characters.
+  * Fixed: The global automation override was ignored for the master track and sends.
   * Fixed: The names and mute states of sends were wrong and changing the volume affected the wrong send if the track had hardware outputs.
   * Fixed: The solo parameter did mute the track.
   * Fixed: VU meter values above 0 dB were too high.
@@ -32,11 +42,14 @@
   * Fixed: Solo and mute stayed active if a soloed or muted track was deleted.
   * Fixed: The wrong track page could be shown if the number of tracks is a multiple of the page size.
   * Fixed: Adding a track did not always select the new track.
+  * Fixed: De-/activating a track and setting its input quantization changed the selected tracks instead of the addressed one.
 * Devices
   * Fixed: Device bypass, remove, duplicate and move changed the wrong device from the 9th device on.
   * Fixed: The displayed value of a device parameter was not updated when a different device was selected which had the same parameter value.
   * Fixed: Resetting the type of an EQ band did not work.
   * Fixed: Opening the window of the EQ or first instrument, bypassing them and changing the parameters of the first instrument did not work or affected the cursor device instead.
+  * Fixed: No device was shown after the last device of a track was removed and another track was selected.
+  * Fixed: Selecting the master track could select the 9th device instead of the first one.
 * Browser
   * Fixed: All devices and collections were added again to the browser when the Reaper preferences were closed with OK.
   * Fixed: The names of presets were wrong from the 2nd page on and the presets of the previous device were shown if a device has no presets.
@@ -49,8 +62,10 @@
   * Fixed: The names of clips were not shown.
   * Fixed: Tracks with only a few clips did jump back to the first clip page when a clip was changed.
   * Fixed: Empty clip slots were missing on tracks outside of the current folder if hierarchical track navigation is active.
+  * Fixed: The wrong clip was started, selected, recorded, duplicated or deleted if the track contained empty items.
 * Sequencer
   * Fixed: Transposing a clip could move notes out of the valid range (0-127). These notes are now not changed.
+  * Fixed: Transposing a clip could transpose some notes of a chord twice and others not at all.
   * Fixed: The positions of notes in clips were wrong in projects with tempo changes.
   * Fixed: The note transpose parameter could move a note to the wrong octave if a scale is active.
   * Fixed: The first page was shown as playing when playback was stopped.
@@ -58,6 +73,7 @@
   * Fixed: Notes were added at the wrong position and steps were not updated if the start of the clip was trimmed.
   * Fixed: Triplet steps could be shown one step too early.
   * Fixed: Loop pages had the wrong length with triplet resolutions.
+  * Fixed: The start, end and play position of clips were wrong in projects with tempo changes.
 * Play and Drum Views
   * Fixed: Scales: The displayed note range was wrong for the centered layouts.
   * Fixed: Drum views: Releasing a pad while another one was pressed changed the selected pad.
@@ -99,6 +115,7 @@
   * Fixed: Messages with wrong or missing parameters could cause an exception.
   * Fixed: /time/signature did not accept spaces around the slash.
 * OXI One Mk1/Mk2
+  * New: Sequencer Configuration mode: Knob 4 transposes the clip in semitones. In the Drum XoX view the selected drum pad moves along.
   * Fixed: Mk1: Drum XoX view did not update the pads (regression since Mk2 support).
   * Fixed: Euclidean pattern with a length of 1 did crash.
   * Fixed: Resetting the octave in the note sequencer had no effect.
