@@ -18,6 +18,7 @@
   * Fixed: The first page was shown as playing when playback was stopped.
   * Fixed: Copying or rotating sequencer steps lost the mute, velocity spread, chance, occurrence, recurrence and repeat settings.
   * Fixed: Loop pages had the wrong length with triplet resolutions.
+  * Fixed: Note sequencer: Notes could not be added until the octave was changed, if no track was selected when the view was activated.
 * Play and Drum Views
   * Fixed: Scales: The displayed note range was wrong for the centered layouts.
   * Fixed: Drum views: Releasing a pad while another one was pressed changed the selected pad.

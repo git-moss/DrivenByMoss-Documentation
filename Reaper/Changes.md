@@ -15,6 +15,10 @@
   * Fixed: Reaper could crash if its version was older than the required one. A message is now shown instead.
   * Fixed: An error while collecting the data from Reaper could crash Reaper.
   * Improved: Less CPU usage for devices with many parameters.
+  * Improved: Incoming MIDI is processed without allocating memory or waiting on the audio thread, which could cause audio dropouts.
+  * Fixed: The order of SysEx and other MIDI messages from a controller was not always kept.
+  * Fixed: After restarting a controller, filters of note inputs which were no longer created were still active.
+  * Fixed: Note input filters which also checked the 2nd data byte (e.g. a specific CC value) were ignored.
 * MIDI
   * Fixed: Button presses and knob movements could be processed twice if a sysex or active sensing message was received at the same time.
   * Fixed: The order of sysex and other MIDI messages sent to a controller was not kept.
@@ -74,6 +78,7 @@
   * Fixed: Triplet steps could be shown one step too early.
   * Fixed: Loop pages had the wrong length with triplet resolutions.
   * Fixed: The start, end and play position of clips were wrong in projects with tempo changes.
+  * Fixed: Note sequencer: Notes could not be added until the octave was changed, if no track was selected when the view was activated.
 * Play and Drum Views
   * Fixed: Scales: The displayed note range was wrong for the centered layouts.
   * Fixed: Drum views: Releasing a pad while another one was pressed changed the selected pad.
