@@ -5,7 +5,10 @@
 * Requires Reaper 7.55+
 * New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on Windows, MacOS and Linux.
 * Backend
-  * Fixed: MacOS/Linux: Reaper could crash if a plugin replaced the signal handlers of the Java Virtual Machine.
+  * Improved: The JVM is now in its own process. Therefore, plugins can no longer crash Reaper by replacing the signal handlers of the JVM (MacOS/Linux) or by starting their own JVM.
+  * Improved: Less CPU usage for devices with many parameters.
+  * Improved: Incoming MIDI is processed without allocating memory or waiting on the audio thread, which could cause audio dropouts.
+  * Improved: The DrivenByMoss window shows that the audio device of Reaper is closed instead of asking to close the configuration dialogs.
   * Fixed: Reaper could freeze when an error was logged while a command was executed.
   * Fixed: Reaper could crash if the control surface was removed or the preferences were closed with OK while MIDI was received.
   * Fixed: Memory leak which did grow as long as Reaper was running.
@@ -14,8 +17,6 @@
   * Fixed: Reaper crashed on startup if the files in the folder drivenbymoss-libs did not match the version of the extension.
   * Fixed: Reaper could crash if its version was older than the required one. A message is now shown instead.
   * Fixed: An error while collecting the data from Reaper could crash Reaper.
-  * Improved: Less CPU usage for devices with many parameters.
-  * Improved: Incoming MIDI is processed without allocating memory or waiting on the audio thread, which could cause audio dropouts.
   * Fixed: The order of SysEx and other MIDI messages from a controller was not always kept.
   * Fixed: After restarting a controller, filters of note inputs which were no longer created were still active.
   * Fixed: Note input filters which also checked the 2nd data byte (e.g. a specific CC value) were ignored.
@@ -67,6 +68,8 @@
   * Fixed: Tracks with only a few clips did jump back to the first clip page when a clip was changed.
   * Fixed: Empty clip slots were missing on tracks outside of the current folder if hierarchical track navigation is active.
   * Fixed: The wrong clip was started, selected, recorded, duplicated or deleted if the track contained empty items.
+  * Fixed: "New clip" did not record into the newly created clip with newer Reaper versions.
+  * Fixed: New clip with overdub (New button) did not work.
 * Sequencer
   * Fixed: Transposing a clip could move notes out of the valid range (0-127). These notes are now not changed.
   * Fixed: Transposing a clip could transpose some notes of a chord twice and others not at all.
