@@ -32,6 +32,10 @@
   * Fixed: Punch in and punch out always showed the same state.
   * Fixed: Bar positions and the length of new clips were wrong for time signatures like 5/8 or 7/8.
   * Fixed: The number of pre-roll measures was not stored on Linux or if the path to the Reaper settings contained special characters (e.g. umlauts).
+  * Fixed: Punch in and punch out were not updated if the record mode was changed in Reaper.
+  * Fixed: Changing the play position and the loop in projects with tempo changes used wrong step sizes.
+  * Fixed: Changing the loop start or length in fine steps could jump back to the grid.
+  * Fixed: Touch automation of the crossfader did not end when it was released.
 * Tracks
   * Fixed: Pinned track: Device commands were executed on the selected track instead of the pinned one. The wrong track was used if there were hidden tracks.
   * Fixed: Pinned track: The track parameters were shown on the selected track if the pinned track was not on the current page.
@@ -48,6 +52,11 @@
   * Fixed: The wrong track page could be shown if the number of tracks is a multiple of the page size.
   * Fixed: Adding a track did not always select the new track.
   * Fixed: De-/activating a track and setting its input quantization changed the selected tracks instead of the addressed one.
+  * New: The deactivated state and the record quantization of a track are stored in the project if they are changed with a controller.
+  * New: The visibility of the device, send and parameter sections of the mixer is shown.
+  * Fixed: Touch automation of sends did not end when the knob was released.
+  * Fixed: Tracks were shown as playing even if there was no clip at the play position.
+  * Fixed: The mute state was displayed wrong if a deactivated (locked) track was unmuted.
 * Devices
   * Fixed: Device bypass, remove, duplicate and move changed the wrong device from the 9th device on.
   * Fixed: The displayed value of a device parameter was not updated when a different device was selected which had the same parameter value.
@@ -55,6 +64,17 @@
   * Fixed: Opening the window of the EQ or first instrument, bypassing them and changing the parameters of the first instrument did not work or affected the cursor device instead.
   * Fixed: No device was shown after the last device of a track was removed and another track was selected.
   * Fixed: Selecting the master track could select the 9th device instead of the first one.
+  * New: Each track remembers its selected device.
+  * New: The devices in an FX container can be accessed (Push: Device Chains mode). Selecting a device in a container in Reaper selects it on the controller as well.
+  * New: Adding an equalizer to a track is now supported.
+  * New: The name of the current preset is shown (e.g. on Kontrol Mk2).
+  * New: Modulated parameter values are shown.
+  * Fixed: Touch automation of device, track and project parameters did not end when the knob was released.
+  * Fixed: Parameters which are modulated in Reaper could not be changed.
+  * Fixed: Adding a device to a track (e.g. a favorite) did insert it at the start instead of the end of the device chain.
+  * Fixed: Moving a device to the next/previous page did not keep it selected.
+  * Fixed: A newly added device was not selected.
+  * Fixed: The name of a newly selected device was displayed with a delay.
 * Browser
   * Fixed: All devices and collections were added again to the browser when the Reaper preferences were closed with OK.
   * Fixed: The names of presets were wrong from the 2nd page on and the presets of the previous device were shown if a device has no presets.
@@ -70,6 +90,8 @@
   * Fixed: The wrong clip was started, selected, recorded, duplicated or deleted if the track contained empty items.
   * Fixed: "New clip" did not record into the newly created clip with newer Reaper versions.
   * Fixed: New clip with overdub (New button) did not work.
+  * Fixed: The playing and recording state of clips depended on the regions instead of the position of the clips.
+  * Fixed: The length of new clips and scenes was wrong in projects with tempo changes.
 * Sequencer
   * Fixed: Transposing a clip could move notes out of the valid range (0-127). These notes are now not changed.
   * Fixed: Transposing a clip could transpose some notes of a chord twice and others not at all.
@@ -82,6 +104,8 @@
   * Fixed: Loop pages had the wrong length with triplet resolutions.
   * Fixed: The start, end and play position of clips were wrong in projects with tempo changes.
   * Fixed: Note sequencer: Notes could not be added until the octave was changed, if no track was selected when the view was activated.
+  * New: Quantize supports the quantize amount and does not open the MIDI editor anymore. It uses the grid and swing of the MIDI editor if it is active, otherwise the ones of the arranger.
+  * Fixed: Notes which do not start exactly on a step (e.g. recorded notes) could not be deleted or edited.
 * Play and Drum Views
   * Fixed: Scales: The displayed note range was wrong for the centered layouts.
   * Fixed: Drum views: Releasing a pad while another one was pressed changed the selected pad.
@@ -89,6 +113,7 @@
 * Ableton Push
   * Fixed: Push 3: Resetting Pedal & CV 2 with Delete in the audio settings did reset Pedal & CV 1 instead.
   * Fixed: Push 3: Moving the play position to the loop end with the encoder used the wrong position.
+  * Fixed: Push 2/3: The bottom of the VU meters and volume faders on the display did flicker.
   * Fixed: Shift+Sends did not wrap to the last page if the number of sends was a multiple of 4.
 * Arturia Beatstep
   * New: Shift + knob 6/7 changes the tempo/play position in fine steps.
