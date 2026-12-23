@@ -1,5 +1,5 @@
 ---
-title: The DrivenByMoss 26.7.2 Manual
+title: The DrivenByMoss 26.8.0 Manual
 author: 
 - Jürgen Moßgraber
 header-includes:

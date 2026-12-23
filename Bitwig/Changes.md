@@ -1,6 +1,6 @@
 # Changes - Bitwig Studio
 
-**26.7.3** (work-in-progress)
+**26.8.0**
 
 * Requires Bitwig 5.3+
 * New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on all platforms.

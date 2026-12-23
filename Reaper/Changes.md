@@ -1,6 +1,6 @@
 # Changes - Cockos Reaper
 
-**26.7.3** (work-in-progress)
+**26.8.0**
 
 * Requires Reaper 7.55+
 * New: Texts on graphics displays are drawn with the Lato font (the font of Bitwig) for the same look on Windows, MacOS and Linux.
@@ -36,6 +36,7 @@
   * Fixed: Changing the play position and the loop in projects with tempo changes used wrong step sizes.
   * Fixed: Changing the loop start or length in fine steps could jump back to the grid.
   * Fixed: Touch automation of the crossfader did not end when it was released.
+  * Fixed: Resetting the crossfader moved it to the far left instead of the middle.
 * Tracks
   * Fixed: Pinned track: Device commands were executed on the selected track instead of the pinned one. The wrong track was used if there were hidden tracks.
   * Fixed: Pinned track: The track parameters were shown on the selected track if the pinned track was not on the current page.
